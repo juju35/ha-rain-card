@@ -516,3 +516,37 @@ test("the error card is not rebuilt for unrelated state changes, and goes once t
   assert.equal(renders, 1);
   assert.doesNotMatch(text(card), /Entity not found/);
 });
+
+test("editor: the schema and labels are set again once the language's translations load", () => {
+  const ed = new rc.RainCardEditor();
+  ed.setConfig({ type: "custom:rain-card", language: "fr" });
+  const hass = makeHass();
+  ed.hass = hass;
+  const first = ed._form.schema;
+  const label = ed._form.computeLabel;
+  // A state change with nothing new: the form is left alone.
+  ed.hass = hass;
+  assert.equal(ed._form.schema, first);
+  // The French table filled in after a first render (as when its file loads): new schema and label function.
+  const saved = rc.STRINGS.fr.theme_auto;
+  rc.STRINGS.fr.theme_auto = "Automatique (chargé)";
+  try {
+    ed.hass = hass;
+    assert.notEqual(ed._form.schema, first);
+    assert.notEqual(ed._form.computeLabel, label);
+    assert.ok(JSON.stringify(ed._form.schema).includes("Automatique (chargé)"));
+  } finally {
+    rc.STRINGS.fr.theme_auto = saved;
+  }
+});
+
+test("charter: no filled button — only the mini card's detail button (kept as it is) has a face", () => {
+  for (const Card of [rc.RainCard, rc.RainMiniCard]) {
+    const css = newCard({}, makeHass(), Card).shadowRoot.innerHTML.match(/<style>([\s\S]*?)<\/style>/)[1];
+    for (const [, sel, body] of css.matchAll(/([^{}]*(?:button|\.btn)[^{}]*)\{([^}]*)\}/g)) {
+      if (/:hover|\.zoom/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (bg) assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+    }
+  }
+});
