@@ -10,10 +10,9 @@ import { analyse } from "./next-hour.js";
 import { findSource, locationOf, sourceName } from "./sources.js";
 import { morph } from "./dom-patching.js";
 import { BASE_STYLE, FULL_STYLE, MINI_STYLE } from "./styles.js";
-import { BANNER_STYLE, SCENE_KIND, isNight, rainSceneSvg } from "./illustration.js";
+import { BANNER_STYLE, SCENE_KIND, fitScene, isNight, rainSceneSvg } from "./illustration.js";
 import { sameDeps, watchOutside } from "./outside-clicks.js";
 
-export let cardUid = 0;
 
 export class RainCard extends HTMLElement {
   constructor() {
@@ -21,7 +20,6 @@ export class RainCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._html = "";
     this._gen = 0;
-    this._uid = ++cardUid;
     this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
     // Enter / Space on an element with the button role acts as a click, as on a <button>.
     this.shadowRoot.addEventListener("keydown", (ev) => {
@@ -152,7 +150,7 @@ export class RainCard extends HTMLElement {
 
   // The status pill stays at the right end of the title's row only while the whole title and the pill's whole label fit on that
   // row; otherwise it takes a line of its own under the subtitle (.below), and when even then the title, the subtitle
-  // and the pill would not fit above the banner's lawn strip, it keeps its dot alone (.pill-dot). Measured in the
+  // and the pill would not fit above the banner's pavement, it keeps its dot alone (.pill-dot). Measured in the
   // real fonts, so that every language and title length gets its own answer.
   _fitPill() {
     // Home Assistant's <ha-card> (a Lit element) shows its content only from its first update, a microtask after it
@@ -183,6 +181,7 @@ export class RainCard extends HTMLElement {
       const tall = box && (r.bottom > floor + 0.5 || r.top < box.top - 0.5);
       if (tall || pill > r.width + 0.5) t.classList.add("pill-dot");
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .chip, .sub)", 0.45);
   }
 
   _onClick(ev) {
@@ -315,8 +314,8 @@ export class RainCard extends HTMLElement {
     if (this._illustrated()) {
       return `
       <div class="banner${isNight(this._hass, c) ? " night" : ""}">
-        ${rainSceneSvg(SCENE_KIND[v.an.state], v.an.level, this._uid)}
         <div class="rc-ground"></div>
+        ${rainSceneSvg(SCENE_KIND[v.an.state], v.an.level, isNight(this._hass, c))}
         <div class="htext">${this._badge(v)}<div class="titles"><div class="trow">${name}${this._chip(v, id)}</div>${subtitle}</div></div>
         ${this._zoomButton()}
       </div>`;

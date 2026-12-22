@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as a street, day and night: a lamp, a row of houses and a walker in a yellow coat.
+- Dry, the sun shines and the umbrella is closed; when rain is near, grey clouds come in and the umbrella opens; while it rains, drops fall all over the street, more of them with the intensity, and puddles spread.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.2.8 - 2026-12-10
 
 ### Fixes
