@@ -414,9 +414,8 @@ test("illustrated banner: picture of the state, night by sun or theme, classic h
   assert.equal(scene({ "sun.sun": { entity_id: "sun.sun", state: "below_horizon", attributes: {} } }, {}, { themes: { darkMode: true } }).night, true);
   assert.equal(scene({}, { illustration_theme: "night" }).night, true);
   assert.equal(scene({}, { illustration_theme: "day" }, { themes: { darkMode: true } }).night, false);
-  // Each card has its own gradient id.
-  const d = [newCard({}, makeHass(dry)), newCard({}, makeHass(dry))].map((c) => html(c).match(/id="(rc-sun-\d+)"/)[1]);
-  assert.notEqual(d[0], d[1]);
+  // No id in the picture: two cards on a page never share one.
+  assert.doesNotMatch(scene(dry).h.match(/<svg class="rc-scene[\s\S]*?<\/svg>/)[0], /\sid=/);
   // illustration: false keeps the classic header with the pill.
   const classic = scene({}, { illustration: false }).h;
   assert.doesNotMatch(classic, /class="banner/);
