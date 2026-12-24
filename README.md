@@ -14,7 +14,8 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/meteo_france.png" alt="Météo-France" width="64">&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/met.png" alt="Meteorologisk institutt (Met.no)" width="64">
+  <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/met.png" alt="Meteorologisk institutt (Met.no)" width="64">&nbsp;&nbsp;
+  <a href="https://github.com/glockpete/ha-jma"><img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/jma.png" alt="JMA Weather" width="64"></a>
 </p>
 
 Lovelace cards for Home Assistant that answer one question: **will it rain in the next hour?** A big headline ("Rain at 14:35", "Rain stops at 14:50", "Dry for the next hour"), the intensity and the end time, a status pill, and a **60-minute ribbon** of twelve 5-minute bars whose height and shade follow the intensity.
@@ -51,7 +52,7 @@ The cards read the minute-by-minute rain forecast of [Météo-France](https://ww
 | Integration | What the cards read |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/meteo_france.png" alt="" width="16"> [Météo-France](https://www.home-assistant.io/integrations/meteo_france/) (core, `meteo_france`) | The **Next rain** sensor (`sensor.*_next_rain`): its `1_hour_forecast` attribute (nine slots: every 5 minutes for the first half hour, then every 10 minutes), every label it uses (`Temps sec`, `Pluie faible`, `Pluie modérée`, `Pluie forte`, `Données indisponibles`, their English forms and the rain codes 1 to 4), its `forecast_time_ref` (start of the ribbon, out-of-date detection) and, when the minute forecast is missing, its state (time of the next rain). Rain forecast available for metropolitan France and some neighbouring areas |
-| [JMA Weather](https://github.com/glockpete/ha-jma) (community integration, `jma`) | The **Rain next hour** sensor (`sensor.jma_*_rain_next_hour`): its `series` attribute, a frame every 5 minutes (`minutes` 0 to 60) with JMA's rain intensity `band`, and the time of its first frame (start of the ribbon, out-of-date detection). The hourly **Rain outlook** sensor is not used. Rain forecast available for Japan |
+| <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/jma.png" alt="" width="16"> [JMA Weather](https://github.com/glockpete/ha-jma) (community integration, `jma`) | The **Rain next hour** sensor (`sensor.jma_*_rain_next_hour`): its `series` attribute, a frame every 5 minutes (`minutes` 0 to 60) with JMA's rain intensity `band`, and the time of its first frame (start of the ribbon, out-of-date detection). The hourly **Rain outlook** sensor is not used. Rain forecast available for Japan |
 | Any weather entity — <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/met.png" alt="" width="16"> [Met.no](https://www.home-assistant.io/integrations/met/), OpenWeatherMap, AccuWeather, Pirate Weather, Open-Meteo, Buienradar, DWD, SMHI… | The hourly forecast (`weather.get_forecasts`, `type: hourly`): precipitation of each hour turned into an intensity, or its condition (`rainy`, `pouring`, `lightning-rainy`, `hail`, `snowy-rainy`) when it gives no precipitation. A finer forecast (15 or 30 minutes) is read at its own step. See [Weather entities](#weather-entities) |
 
 ## Prerequisites
@@ -303,7 +304,7 @@ Contributions for additional languages are welcome!
 
 ## Credits
 
-The Météo-France and Met.no logos come from the [Home Assistant brands](https://github.com/home-assistant/brands) repository. This project is not affiliated with Météo-France, the Norwegian Meteorological Institute or the Japan Meteorological Agency.
+The Météo-France and Met.no logos come from the [Home Assistant brands](https://github.com/home-assistant/brands) repository. The JMA Weather logo is the one of the [integration](https://github.com/glockpete/ha-jma). This project is not affiliated with Météo-France, the Norwegian Meteorological Institute or the Japan Meteorological Agency.
 
 ## License
 
