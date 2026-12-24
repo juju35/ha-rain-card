@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 - 2026-12-24
 
 ### Features
 - The 5-minute rain forecast of the Japan Meteorological Agency is read through the community integration [JMA Weather](https://github.com/glockpete/ha-jma) (its **Rain next hour** sensor): found automatically after Météo-France and before the weather entities, offered in the visual editor, with the device's name as the place and the same 20-minute out-of-date limit.
