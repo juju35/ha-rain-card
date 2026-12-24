@@ -26,6 +26,7 @@ export const LANGUAGES = [
   ["sl", "Slovenščina"],
   ["lv", "Latviešu"],
   ["el", "Ελληνικά"],
+  ["ja", "日本語"],
 ];
 
 // Keeps the YAML minimal: drops empty values and options left at their default.
@@ -68,7 +69,7 @@ export class RainCardEditor extends HTMLElement {
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
     return [
-      { name: "entity", selector: { entity: { filter: [{ domain: "sensor", integration: "meteo_france" }, { domain: "weather" }] } } },
+      { name: "entity", selector: { entity: { filter: [{ domain: "sensor", integration: "meteo_france" }, { domain: "sensor", integration: "jma" }, { domain: "weather" }] } } },
       { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "location", selector: { text: {} } }] },
       { type: "grid", name: "", schema: this.constructor.toggles.map(([name]) => ({ name, selector: { boolean: {} } })) },
       {

@@ -19,7 +19,7 @@
 
 Lovelace cards for Home Assistant that answer one question: **will it rain in the next hour?** A big headline ("Rain at 14:35", "Rain stops at 14:50", "Dry for the next hour"), the intensity and the end time, a status pill, and a **60-minute ribbon** of twelve 5-minute bars whose height and shade follow the intensity.
 
-The cards read the minute-by-minute rain forecast of [Météo-France](https://www.home-assistant.io/integrations/meteo_france/) (its **Next rain** sensor), found automatically. Without Météo-France, any **weather entity** with an hourly forecast works too, hour by hour (coarser, see [Weather entities](#weather-entities)).
+The cards read the minute-by-minute rain forecast of [Météo-France](https://www.home-assistant.io/integrations/meteo_france/) (its **Next rain** sensor) or of the [Japan Meteorological Agency](https://github.com/glockpete/ha-jma) (the community integration JMA Weather, its **Rain next hour** sensor), found automatically. Without them, any **weather entity** with an hourly forecast works too, hour by hour (coarser, see [Weather entities](#weather-entities)).
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-rain-card&category=plugin)
 
@@ -36,14 +36,14 @@ The cards read the minute-by-minute rain forecast of [Météo-France](https://ww
 - Status pill: **Dry**, **In 15 min**, **Raining**, **Stops in 10 min** (and **Outdated**, **No data**, **Unavailable**), at the right of the headline (of the header with `illustration: false`)
 - The **60-minute ribbon**: twelve 5-minute bars, taller and deeper blue as the rain gets heavier, a thin neutral bar when dry; the Météo-France 10-minute steps of the second half hour are spread over two bars each; axis labels Now / +30 / +60 min; a "now" marker moving along the ribbon as the minutes go by, the bars already past faded
 - Animations (see [Animations](#animations)): the bars grow whenever the forecast changes, the coming shower glows, drops fall from the badge's cloud and onto the rainy bars while it rains
-- **Out-of-date forecast** detected (no Météo-France update for 20 minutes, or a forecast whose hour is over): the ribbon turns grey and the pill reads **Outdated**
-- Location as subtitle: the Météo-France city, the weather entity's name, or your own (`location`)
+- **Out-of-date forecast** detected (no Météo-France or JMA update for 20 minutes, or a forecast whose hour is over): the ribbon turns grey and the pill reads **Outdated**
+- Location as subtitle: the Météo-France city, the JMA device's name, the weather entity's name, or your own (`location`)
 - Mini card: one line ("Rain at 14:35 · moderate"), a compact ribbon and the pill, with a detail button (top right) that unfolds the full card; a click anywhere outside the card folds it back, and so does leaving the page
 - Click the headline or the pill to open the forecast entity (more-info dialog)
 - Visual editor in the dashboard UI for both cards (no YAML needed)
 - Sections view: the full card takes 12 columns by default and at least 6, the mini card 6; narrow widths get their own layout
 - Times in your profile's 12 or 24-hour format and time zone (the server's when your profile asks for it)
-- Light and dark mode, `prefers-reduced-motion`, English, French, German, Spanish, Italian, Dutch, European Portuguese, Polish, Serbian (Cyrillic and Latin), Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
+- Light and dark mode, `prefers-reduced-motion`, English, French, German, Spanish, Italian, Dutch, European Portuguese, Polish, Serbian (Cyrillic and Latin), Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian, Greek and Japanese
 - Single file, no external dependency
 
 ## Supported integrations
@@ -51,11 +51,12 @@ The cards read the minute-by-minute rain forecast of [Météo-France](https://ww
 | Integration | What the cards read |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/meteo_france.png" alt="" width="16"> [Météo-France](https://www.home-assistant.io/integrations/meteo_france/) (core, `meteo_france`) | The **Next rain** sensor (`sensor.*_next_rain`): its `1_hour_forecast` attribute (nine slots: every 5 minutes for the first half hour, then every 10 minutes), every label it uses (`Temps sec`, `Pluie faible`, `Pluie modérée`, `Pluie forte`, `Données indisponibles`, their English forms and the rain codes 1 to 4), its `forecast_time_ref` (start of the ribbon, out-of-date detection) and, when the minute forecast is missing, its state (time of the next rain). Rain forecast available for metropolitan France and some neighbouring areas |
+| [JMA Weather](https://github.com/glockpete/ha-jma) (community integration, `jma`) | The **Rain next hour** sensor (`sensor.jma_*_rain_next_hour`): its `series` attribute, a frame every 5 minutes (`minutes` 0 to 60) with JMA's rain intensity `band`, and the time of its first frame (start of the ribbon, out-of-date detection). The hourly **Rain outlook** sensor is not used. Rain forecast available for Japan |
 | Any weather entity — <img src="https://raw.githubusercontent.com/juju35/ha-rain-card/main/images/met.png" alt="" width="16"> [Met.no](https://www.home-assistant.io/integrations/met/), OpenWeatherMap, AccuWeather, Pirate Weather, Open-Meteo, Buienradar, DWD, SMHI… | The hourly forecast (`weather.get_forecasts`, `type: hourly`): precipitation of each hour turned into an intensity, or its condition (`rainy`, `pouring`, `lightning-rainy`, `hail`, `snowy-rainy`) when it gives no precipitation. A finer forecast (15 or 30 minutes) is read at its own step. See [Weather entities](#weather-entities) |
 
 ## Prerequisites
 
-Home Assistant 2024.8 or later, with the Météo-France integration configured for your city (the **Next rain** sensor is enabled by default), or any weather integration with an hourly forecast.
+Home Assistant 2024.8 or later, with the Météo-France integration configured for your city (the **Next rain** sensor is enabled by default), or the community integration [JMA Weather](https://github.com/glockpete/ha-jma) (the **Rain next hour** sensor), or any weather integration with an hourly forecast.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -98,7 +99,7 @@ The Marketplace adds the resource `/local/community/ha-rain-card/rain-card.js` f
 
 ### Visual editor
 
-Edit a dashboard, click **Add card** and search for **Rain Card** or **Rain Mini Card**. With no entity chosen, the card finds the Météo-France Next rain sensor by itself (else the first weather entity with an hourly forecast); pick another one if you have several cities. The preview updates live, and options left at their default are kept out of the generated YAML.
+Edit a dashboard, click **Add card** and search for **Rain Card** or **Rain Mini Card**. With no entity chosen, the card finds the Météo-France Next rain sensor by itself (else the JMA Rain next hour sensor, else the first weather entity with an hourly forecast); pick another one if you have several cities. The preview updates live, and options left at their default are kept out of the generated YAML.
 
 ### Minimal
 
@@ -138,9 +139,9 @@ zoom: true
 
 | Option | Card | Default | Description |
 |---|---|---|---|
-| `entity` | both | Found automatically | Météo-France Next rain sensor, or a weather entity. By default the first Météo-France Next rain sensor (hidden ones skipped), else the first weather entity with an hourly forecast |
+| `entity` | both | Found automatically | Météo-France Next rain sensor, JMA Rain next hour sensor, or a weather entity. By default the first Météo-France Next rain sensor (hidden ones skipped), else the first JMA Rain next hour sensor, else the first weather entity with an hourly forecast |
 | `name` | both | `Rain` | Card title |
-| `location` | both | From the forecast | Subtitle: the Météo-France city, else the weather entity's name, else the location name of Home Assistant (full card) |
+| `location` | both | From the forecast | Subtitle: the Météo-France city, else the name of the JMA device without its "JMA " ("JMA Tokyo" → "Tokyo"), else the weather entity's name, else the location name of Home Assistant (full card) |
 | `illustration` | both | `true` | Illustrated header: the sky banner with the scene of the next hour. `false` shows the classic header (icon, title and pill) |
 | `illustration_theme` | both | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header |
@@ -149,7 +150,7 @@ zoom: true
 | `show_ribbon` | both | `true` | Show the 60-minute ribbon |
 | `show_source` | both | `true` | Show the source and the time of the forecast under the ribbon (full card) |
 | `zoom` | mini | `true` | Detail button at the top right of the mini card: it shows the full card (with the same options, so `show_source` or `location` can be set on the mini card too, in YAML or in its visual editor) and switches back; a click outside the card also brings the compact view back. `false` removes the button |
-| `language` | both | Auto | Force language: `en`, `fr`, `de`, `es`, `it`, `nl`, `pt`, `pl`, `sr`, `sr-Latn`, `ro`, `da`, `sv`, `bg`, `ru`, `uk`, `hu`, `sk`, `cs`, `sl`, `lv` or `el` (auto-detects from HA settings) |
+| `language` | both | Auto | Force language: `en`, `fr`, `de`, `es`, `it`, `nl`, `pt`, `pl`, `sr`, `sr-Latn`, `ro`, `da`, `sv`, `bg`, `ru`, `uk`, `hu`, `sk`, `cs`, `sl`, `lv`, `el` or `ja` (auto-detects from HA settings) |
 | `colors` | both | — | Override the ribbon bar colors by intensity. An object with `light` (level 1), `moderate` (level 2), `heavy` (level 3) and/or `crit` (the alert tint). Each value is a CSS color (hex, `rgb(…)`, `var(…)`, a named color). Omitted levels keep the default blue shades |
 
 ### Custom bar colors
@@ -234,6 +235,12 @@ The Next rain sensor carries the rain forecast of the next hour in its `1_hour_f
 
 Météo-France refreshes this forecast every 5 minutes. When `forecast_time_ref` is more than 20 minutes old, or the hour it covers is over, the forecast is **out of date**: grey ribbon, **Outdated** pill and the time of the last forecast. An unavailable sensor reads **Unavailable**.
 
+### JMA
+
+The Rain next hour sensor of JMA Weather carries the 5-minute rain forecast of the Japan Meteorological Agency in its `series` attribute: one frame every 5 minutes from `minutes: 0` to `minutes: 60`, each with JMA's rain intensity `band`. Each bar takes the frame of its own minute, counted from the time of the first frame. The bands are read by their lower bound on the card's own scale: no rain → thin bar, 0–1 and 1–5 mm/h → light, 5–10 mm/h → moderate, 10 mm/h and more → heavy. A frame JMA could not read gives an empty outlined bar.
+
+JMA refreshes this forecast every 5 minutes. When its first frame is more than 20 minutes old, the forecast is **out of date**: grey ribbon, **Outdated** pill and the time of the last forecast. An unavailable sensor reads **Unavailable**. JMA Weather is a community integration, not affiliated with the Japan Meteorological Agency.
+
 ### Weather entities
 
 A weather entity has no minute forecast: the card asks for its hourly forecast (`weather.get_forecasts`) when shown, again when the entity changes and every 15 minutes. Each bar takes the hour it falls in, the hour's precipitation read as a rate in mm/h — light from 0.1, moderate from 2.5, heavy from 7.6 mm/h — or, when the hour gives no precipitation, its condition. Since an hourly forecast does not say when in the hour the rain falls, a rainy hour reads as rain from its start: the headline is only as precise as the forecast, which the source line says (**hourly forecast**). Integrations that still put a `forecast` attribute on their entity are read from it. A forecast older than 3 hours that could not be fetched again is out of date.
@@ -290,12 +297,13 @@ The cards auto-detect the language from your Home Assistant settings. Currently 
 | Slovenščina | `sl` |
 | Latviešu | `lv` |
 | Ελληνικά | `el` |
+| 日本語 | `ja` |
 
 Contributions for additional languages are welcome!
 
 ## Credits
 
-The Météo-France and Met.no logos come from the [Home Assistant brands](https://github.com/home-assistant/brands) repository. This project is not affiliated with Météo-France or the Norwegian Meteorological Institute.
+The Météo-France and Met.no logos come from the [Home Assistant brands](https://github.com/home-assistant/brands) repository. This project is not affiliated with Météo-France, the Norwegian Meteorological Institute or the Japan Meteorological Agency.
 
 ## License
 

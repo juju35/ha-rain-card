@@ -7,6 +7,7 @@ import "./icons.js";
 import "./constants.js";
 import "./helpers.js";
 import "./m-t-o.js";
+import "./jma.js";
 import "./weather-entities.js";
 import "./next-hour.js";
 import "./sources.js";

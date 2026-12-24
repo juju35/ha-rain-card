@@ -6,7 +6,7 @@ export const MIN = 60e3;
 export const STEP = 5; // minutes per bar
 export const BARS = 12; // 12 × 5 min = the next hour
 export const WINDOW = STEP * BARS * MIN;
-// Météo-France refreshes its rain forecast every 5 minutes: a reference time older than this is out of date.
+// Météo-France and JMA refresh their rain forecast every 5 minutes: a reference time older than this is out of date.
 export const MF_STALE_MS = 20 * MIN;
 // A weather forecast fetched longer ago than this is fetched again (also whenever the weather entity changes).
 export const WX_REFRESH_MS = 15 * MIN;
@@ -18,6 +18,7 @@ export const RAINY_CONDITIONS = { rainy: 1, "snowy-rainy": 1, "lightning-rainy":
 // Integration names shown under the ribbon (the platform of the forecast entity).
 export const SOURCE_NAMES = {
   meteo_france: "Météo-France",
+  jma: "JMA",
   met: "Met.no",
   openweathermap: "OpenWeatherMap",
   accuweather: "AccuWeather",

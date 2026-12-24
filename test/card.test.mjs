@@ -52,7 +52,7 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
 test("every language has every English key, with the same placeholders", () => {
   const en = rc.STRINGS.en;
   const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-  assert.equal(Object.keys(rc.STRINGS).length, 22);
+  assert.equal(Object.keys(rc.STRINGS).length, 23);
   for (const [l, tr] of Object.entries(rc.STRINGS)) {
     assert.deepEqual(Object.keys(tr).sort(), Object.keys(en).sort(), l);
     for (const k of Object.keys(en)) assert.deepEqual(vars(tr[k]), vars(en[k]), `${l}.${k}`);

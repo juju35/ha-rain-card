@@ -19,7 +19,7 @@ for (const card of [
   {
     type: "rain-card",
     name: "Rain Card",
-    description: "Rain in the next hour: Météo-France 60-minute forecast or a weather entity's hourly precipitation, as a ribbon of 5-minute bars.",
+    description: "Rain in the next hour: Météo-France or JMA 60-minute forecast or a weather entity's hourly precipitation, as a ribbon of 5-minute bars.",
   },
   { type: "rain-mini-card", name: "Rain Mini Card", description: "Rain in the next hour on one line, with a compact ribbon and a detail button." },
 ]) {

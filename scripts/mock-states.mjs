@@ -74,3 +74,60 @@ export const dry = { [MF]: rain([S, S, S, S, S, S, S, S, S]) };
 export const raining = { [MF]: rain([F, M, M, H, H, M, M, F, F]) };
 export const stopping = { [MF]: rain([H, M, M, F, F, S, S, S, S]) };
 export const stale = { [MF]: rain([S, F, M, M, F, S, S, S, S], REF - 2 * HOUR) };
+
+// ---- JMA Weather (https://github.com/glockpete/ha-jma) -----------------------------------------------------------
+// Builders for the tests only: not added to `states`, so the screenshots stay as they are. The next hour sensor has a
+// `series` of 13 entries (minutes 0 to 60) whose `band` is JMA's colour band (0 none … 8 80+ mm/h, null when the frame
+// could not be read); the rain outlook sensor next to it is hourly and has no `minutes`.
+export const JMA = "sensor.jma_tokyo_rain_next_hour";
+export const JMA_OUTLOOK = "sensor.jma_tokyo_rain_outlook";
+const MMH_UPPER = [0, 1, 5, 10, 20, 30, 50, 80, 80];
+
+export const jmaDevices = { jma: { id: "jma", name: "JMA Tokyo", manufacturer: "glockpete", model: "JMA Weather", name_by_user: null } };
+export const jmaEntities = {
+  [JMA]: { entity_id: JMA, device_id: "jma", platform: "jma", translation_key: "rain_next_hour" },
+  [JMA_OUTLOOK]: { entity_id: JMA_OUTLOOK, device_id: "jma", platform: "jma", translation_key: "rain_outlook" },
+};
+
+// The next hour sensor for the bands of minutes 0, 5 … 60 (13 values, a missing tail is left out), the frame at
+// `ref` being the first one.
+export const jmaNextHour = (bands, ref = REF) => {
+  const series = bands.map((band, i) => ({ time: iso(ref + i * 5 * MIN), minutes: i * 5, band, mmh_upper: band === null ? null : MMH_UPPER[band] }));
+  const max = Math.max(0, ...series.map((e) => e.mmh_upper ?? 0));
+  const first = series.find((e) => e.band > 0);
+  return {
+    entity_id: JMA,
+    state: String(max),
+    attributes: {
+      state_class: "measurement",
+      series,
+      minutes_to_rain: first ? first.minutes : null,
+      raining_now: series[0]?.band > 0,
+      basetime: iso(ref).replace(/[-:T]|\.\d+Z$/g, ""),
+      unit_of_measurement: "mm/h",
+      device_class: "precipitation_intensity",
+      friendly_name: "JMA Tokyo Rain next hour",
+    },
+    last_changed: iso(ref - 3 * MIN),
+    last_updated: iso(ref + MIN),
+  };
+};
+
+// The hourly rain outlook: a `series` of {time, band, mmh_upper} without `minutes`, which the card must not take
+// for the next hour sensor.
+export const jmaOutlook = () => ({
+  entity_id: JMA_OUTLOOK,
+  state: "1",
+  attributes: {
+    series: [0, 1, 2].map((band, i) => ({ time: iso(REF + i * 60 * MIN), band, mmh_upper: MMH_UPPER[band] })),
+    friendly_name: "JMA Tokyo Rain outlook",
+  },
+  last_changed: iso(REF),
+  last_updated: iso(REF),
+});
+
+export const jmaDry = jmaNextHour(Array(13).fill(0));
+export const jmaSoon = jmaNextHour([0, 0, 0, 0, 2, 3, 1, 0, 0, 0, 0, 0, 0]);
+export const jmaRaining = jmaNextHour([2, 2, 4, 4, 3, 2, 2, 1, 1, 1, 1, 1, 1]);
+export const jmaStopping = jmaNextHour([3, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]);
+export const jmaStale = jmaNextHour([0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0], REF - 2 * HOUR);

@@ -79,7 +79,7 @@ export const load = ({ now } = {}) => {
   if (now !== undefined) vm.runInContext(`Date.now = () => ${Number(now)};`, sandbox);
   return vm.runInContext(
     `${source}
-    ({ STRINGS, LANGUAGES, rainLevel, mfBars, weatherBars, analyse, findSource, locationOf, cityOf, cleanConfig, fmtTime, intlLocale, sourceName, BARS,
+    ({ STRINGS, LANGUAGES, rainLevel, mfBars, weatherBars, analyse, findSource, locationOf, cityOf, cleanConfig, fmtTime, intlLocale, sourceName, jmaBars, isJma, BARS,
        RainCard: customElements.get("rain-card"), RainMiniCard: customElements.get("rain-mini-card"),
        RainCardEditor: customElements.get("rain-card-editor"), RainMiniCardEditor: customElements.get("rain-mini-card-editor"), window, document })`,
     sandbox,

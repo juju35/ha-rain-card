@@ -5,9 +5,10 @@ import { ICONS } from "./icons.js";
 import { BARS, MF_STALE_MS, MIN, STATE_CLASS, STEP, WX_REFRESH_MS, WX_STALE_MS } from "./constants.js";
 import { esc, fmtTime, intlLocale, svgIcon, t, textWidth } from "./helpers.js";
 import { mfBars } from "./m-t-o.js";
+import { jmaBars } from "./jma.js";
 import { weatherBars } from "./weather-entities.js";
 import { analyse } from "./next-hour.js";
-import { findSource, locationOf, sourceName } from "./sources.js";
+import { findSource, isJma, locationOf, sourceName } from "./sources.js";
 import { morph } from "./dom-patching.js";
 import { BASE_STYLE, FULL_STYLE, MINI_STYLE } from "./styles.js";
 import { BANNER_STYLE, SCENE_KIND, fitScene, isNight, rainSceneSvg } from "./illustration.js";
@@ -201,6 +202,13 @@ export class RainCard extends HTMLElement {
     const s = this._hass.states[id];
     const now = Date.now();
     if (!s || s.state === "unavailable") return { id, start: now, bars: Array(BARS).fill(null), unavailable: true };
+    if (isJma(s, this._hass)) {
+      // The frames are 5 minutes apart from the first one: the start is its time less its minutes, else the last update.
+      const first = s.attributes?.series?.find?.((e) => Number.isFinite(Date.parse(e?.time)) && typeof e.minutes === "number");
+      const time = first ? Date.parse(first.time) - first.minutes * MIN : Date.parse(s.last_updated);
+      const start = Number.isFinite(time) ? time : now;
+      return { id, start, ref: start, bars: jmaBars(s.attributes?.series), stale: now - start > MF_STALE_MS };
+    }
     if (!id.startsWith("weather.")) {
       const ref = Date.parse(s.attributes?.forecast_time_ref ?? s.last_updated);
       const start = Number.isFinite(ref) ? ref : now;

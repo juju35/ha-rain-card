@@ -25,7 +25,7 @@ If applicable, add screenshots to help explain your problem.
 - Home Assistant version:
 - Browser:
 - Card version:
-- Forecast source (Météo-France, weather entity and its integration):
+- Forecast source (Météo-France, JMA, weather entity and its integration):
 
 **Card configuration:**
 ```yaml
