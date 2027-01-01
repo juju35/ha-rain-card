@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Przycisk w prawym górnym rogu przełączający minikartę na pełną kartę i z powrotem",
   zoom_in: "Pokaż pełną kartę",
   zoom_out: "Pokaż kompaktową kartę",
+  animations: "Animacje",
   illustration: "Animowana ilustracja",
   illustration_theme: "Motyw ilustracji",
   theme_auto: "Automatycznie (zgodnie z motywem)",

@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Button at the top right that switches the mini card to the full card and back",
   zoom_in: "Show the full card",
   zoom_out: "Show the compact card",
+  animations: "Animations",
   illustration: "Animated illustration",
   illustration_theme: "Illustration theme",
   theme_auto: "Automatic (follows the theme)",

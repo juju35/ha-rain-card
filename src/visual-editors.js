@@ -43,6 +43,7 @@ export class RainCardEditor extends HTMLElement {
   static get toggles() {
     return [
       ["illustration", true],
+      ["animations", true],
       ["show_title", true],
       ["show_subtitle", true],
       ["show_details", true],

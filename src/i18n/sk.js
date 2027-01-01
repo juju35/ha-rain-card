@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Tlačidlo vpravo hore, ktoré prepína minikartu na celú kartu a späť",
   zoom_in: "Zobraziť celú kartu",
   zoom_out: "Zobraziť kompaktnú kartu",
+  animations: "Animácie",
   illustration: "Animovaná ilustrácia",
   illustration_theme: "Téma ilustrácie",
   theme_auto: "Automaticky (podľa témy)",

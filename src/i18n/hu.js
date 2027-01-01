@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Jobb felső gomb, amely a mini kártyát a teljes kártyára váltja és vissza",
   zoom_in: "Teljes kártya megjelenítése",
   zoom_out: "Kompakt kártya megjelenítése",
+  animations: "Animációk",
   illustration: "Animált illusztráció",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

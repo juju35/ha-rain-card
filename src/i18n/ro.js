@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Buton din dreapta sus care comută mini cardul în cardul complet și înapoi",
   zoom_in: "Afișează cardul complet",
   zoom_out: "Afișează cardul compact",
+  animations: "Animații",
   illustration: "Ilustrație animată",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

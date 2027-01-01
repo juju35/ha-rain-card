@@ -381,7 +381,7 @@ test("editors: the YAML keeps only what differs from the defaults; the mini edit
   });
   const full = rc.RainCardEditor.toggles.map(([n]) => n);
   const mini = rc.RainMiniCardEditor.toggles.map(([n]) => n);
-  assert.deepEqual([...full], ["illustration", "show_title", "show_subtitle", "show_details", "show_ribbon", "show_source"]);
+  assert.deepEqual([...full], ["illustration", "animations", "show_title", "show_subtitle", "show_details", "show_ribbon", "show_source"]);
   assert.deepEqual([...mini], [...full, "zoom"]);
   const ed = new rc.RainMiniCardEditor();
   ed.setConfig({ type: "custom:rain-mini-card" });

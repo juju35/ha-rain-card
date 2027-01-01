@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Knop rechtsboven die de minikaart naar de volledige kaart omschakelt en terug",
   zoom_in: "Volledige kaart tonen",
   zoom_out: "Compacte kaart tonen",
+  animations: "Animaties",
   illustration: "Geanimeerde illustratie",
   illustration_theme: "Thema van de illustratie",
   theme_auto: "Automatisch (volgt het thema)",

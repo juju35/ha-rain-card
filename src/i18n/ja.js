@@ -53,6 +53,7 @@ export default {
   zoom_helper: "右上のボタンで、ミニカードとフルカードを切り替えます",
   zoom_in: "フルカードを表示",
   zoom_out: "コンパクトカードを表示",
+  animations: "アニメーション",
   illustration: "アニメーションイラスト",
   illustration_theme: "イラストのテーマ",
   theme_auto: "自動（テーマに合わせる）",

@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Poga augšējā labajā stūrī, kas pārslēdz mini kartīti uz pilno kartīti un atpakaļ",
   zoom_in: "Rādīt pilno kartīti",
   zoom_out: "Rādīt kompakto kartīti",
+  animations: "Animācijas",
   illustration: "Animēta ilustrācija",
   illustration_theme: "Ilustrācijas motīvs",
   theme_auto: "Automātiski (atbilstoši tēmai)",

@@ -147,6 +147,7 @@ zoom: true
 | `name` | both | `Rain` | Card title |
 | `location` | both | From the forecast | Subtitle: the Météo-France city, else the name of the JMA device without its "JMA " ("JMA Tokyo" → "Tokyo"), else the weather entity's name, else the location name of Home Assistant (full card) |
 | `illustration` | both | `true` | Illustrated header: the sky banner with the scene of the next hour. `false` shows the classic header (icon, title and pill) |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header |
 | `show_subtitle` | both | `true` | Show the location under the title (full card; on the illustrated mini card, the pill's text) |
