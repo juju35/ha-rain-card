@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Botón arriba a la derecha que cambia de la minitarjeta a la tarjeta completa y viceversa",
   zoom_in: "Mostrar la tarjeta completa",
   zoom_out: "Mostrar la tarjeta compacta",
+  animations: "Animaciones",
   illustration: "Ilustración animada",
   illustration_theme: "Tema de la ilustración",
   theme_auto: "Automático (sigue el tema)",

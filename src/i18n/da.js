@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Knap øverst til højre, der skifter minikortet til det fulde kort og tilbage",
   zoom_in: "Vis det fulde kort",
   zoom_out: "Vis det kompakte kort",
+  animations: "Animationer",
   illustration: "Animeret illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatisk (følger temaet)",

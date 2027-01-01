@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Botão no canto superior direito que alterna entre o mini cartão e o cartão completo",
   zoom_in: "Mostrar o cartão completo",
   zoom_out: "Mostrar o cartão compacto",
+  animations: "Animações",
   illustration: "Ilustração animada",
   illustration_theme: "Tema da ilustração",
   theme_auto: "Automático (segue o tema)",

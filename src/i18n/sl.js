@@ -53,6 +53,7 @@ export default {
   zoom_helper: "Gumb zgoraj desno, ki preklopi mini kartico v polno kartico in nazaj",
   zoom_in: "Prikaži polno kartico",
   zoom_out: "Prikaži kompaktno kartico",
+  animations: "Animacije",
   illustration: "Animirana ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",
